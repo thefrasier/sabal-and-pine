@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Sabal and Pine</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Sabal + Pine"><meta name="theme-color" content="#F8F5EF">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<style>html,body{margin:0;height:100%;background:#F8F5EF;color:#3A3D3A;font:16px/1.5 system-ui,sans-serif}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}p{padding:80px 24px;text-align:center}</style></head><body><p id="m">One moment…</p>
+<script>
+// No shop data or app address is stored in this file. The address arrives after the # in Katie's link and stays on her device.
+const get=k=>{try{return localStorage.getItem(k)}catch{return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const hash=location.hash.slice(1),ok=/^AKfycb[\w-]{40,100}$/;
+if(ok.test(hash))set('sp-app',hash);
+const app=ok.test(hash)?hash:get('sp-app'),slot='sp-key:'+app;
+let f;
+if(app){f=document.createElement('iframe');f.title='Sabal and Pine';f.allow='clipboard-write';f.src='https://script.google.com/macros/s/'+app+'/exec';document.body.append(f)}
+else document.getElementById('m').textContent='Please open the full link for the app.';
+// The sign-in key is kept separately for each app address and only given to that app.
+addEventListener('message',e=>{
+  if(!/^https:\/\/[\w-]+\.googleusercontent\.com$/.test(e.origin)||!e.data)return;
+  if(e.data.spReady)e.source.postMessage({spStored:get(slot)||''},e.origin);
+  else if(/^[0-9a-f]{64}$/.test(e.data.spKey||''))set(slot,e.data.spKey);
+});
+</script></body></html>
