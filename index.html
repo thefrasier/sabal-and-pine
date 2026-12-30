@@ -18,5 +18,7 @@ addEventListener('message',e=>{
   if(!/^https:\/\/[\w-]+\.googleusercontent\.com$/.test(e.origin)||!e.data)return;
   if(e.data.spReady)e.source.postMessage({spStored:get(slot)||''},e.origin);
   else if(/^[0-9a-f]{64}$/.test(e.data.spKey||''))set(slot,e.data.spKey);
+  // A newer version of the app is live, so open it again in place.
+  else if(e.data.spReload&&f)f.src=f.src;
 });
 </script></body></html>
